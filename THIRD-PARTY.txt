@@ -1,0 +1,38 @@
+StanzaLineare (MBStudio91) e' una versione modificata di RoomCurve
+(https://github.com/orlandinialle12/RoomCurve, GPL-3.0-or-later, RoomCurve contributors).
+Modifiche: nome, aspetto hardware MBStudio91, aggiornamenti dal repo mircobi-lab/stanzalineare,
+CamillaDSP incluso nella versione per Mac.
+
+- CamillaDSP v4.1.3 (GPL-3.0 o MPL-2.0, a scelta) - https://github.com/HEnquist/camilladsp
+  Copyright (c) Henrik Enquist. Incluso nella versione Mac in Resources/camilladsp.
+- Bebas Neue (Dharma Type) e Antonio (Vernon Adams): SIL Open Font License 1.1, app/OFL-*.txt
+- Logo MBSTUDIO91: marchio di MBStudio91, non coperto dalla GPL.
+
+RoomCurve - componenti di terze parti / third-party components
+================================================================
+
+RoomCurve includes or uses the following software. Each keeps its own license.
+
+- Electron (MIT License) - https://www.electronjs.org
+  Copyright (c) Electron contributors, Copyright (c) 2013-2020 GitHub Inc.
+  The installed program also contains Chromium and its licenses
+  (files LICENSE.electron.txt and LICENSES.chromium.html in the program folder).
+
+- NAudio / NAudio.Wasapi / NAudio.Asio (MIT License; ASIO is a trademark of Steinberg Media Technologies GmbH) - https://github.com/naudio/NAudio
+  Copyright (c) 2020 Mark Heath
+
+- .NET runtime (MIT License) - https://github.com/dotnet/runtime
+  Copyright (c) .NET Foundation and Contributors
+  (included in RoomCurveEngine.exe as a self-contained runtime)
+
+- electron-builder, rcedit (MIT License) - used only to build the installer.
+
+Not included / non incluso:
+- VB-CABLE (VB-Audio Software, donationware) is NOT part of RoomCurve.
+  Each user downloads it from https://vb-audio.com/Cable/ and accepts its license.
+
+Trademarks / marchi:
+- All product names mentioned in the documentation (e.g. UMIK-1, VB-CABLE, VLC,
+  Windows) belong to their owners. RoomCurve is not affiliated with them.
+- "Curva X" refers to the X-curve defined in the public standards
+  SMPTE ST 202 / ISO 2969.

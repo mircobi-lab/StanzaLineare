@@ -1,0 +1,65 @@
+# StanzaLineare per Mac Intel, in due versioni: italiana (IT) e inglese britannica (UK).
+# Si costruisce su GitHub a ogni modifica; i DMG si scaricano dalla pagina della build (Actions > Mac Intel > Artifacts).
+# Con un tag v* (es. v3.7.9-1) finisce anche in una release, da cui l'app prende gli aggiornamenti.
+name: Mac Intel
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mac-intel:
+    strategy:
+      fail-fast: false
+      matrix:
+        versione: [IT, UK]
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Controlli delle formule e di CamillaDSP
+        run: node test/run.js
+      - name: CamillaDSP per Mac Intel (incluso nell'app)
+        run: |
+          curl -sSL -o cdsp.tgz https://github.com/HEnquist/camilladsp/releases/download/v4.1.3/camilladsp-macos-amd64.tar.gz
+          echo "b66ff5fd036344340e10e46060eaf07a1fb45b5c092fba46f116457550085564  cdsp.tgz" | shasum -a 256 -c -
+          tar xzf cdsp.tgz -C camilladsp-mac
+          curl -sSL -o camilladsp-mac/LICENSE_GPLv3.txt https://raw.githubusercontent.com/HEnquist/camilladsp/v4.1.3/LICENSE_GPLv3.txt
+          curl -sSL -o camilladsp-mac/LICENSE_MPL2.0.txt https://raw.githubusercontent.com/HEnquist/camilladsp/v4.1.3/LICENSE_MPL2.0.txt
+          chmod +x camilladsp-mac/camilladsp
+          file camilladsp-mac/camilladsp
+          codesign --force --sign - camilladsp-mac/camilladsp
+          camilladsp-mac/camilladsp --version
+      - name: Lingua della versione ${{ matrix.versione }}
+        run: python3 mbstudio/lingua.py ${{ matrix.versione }}
+      - run: npm install --no-audit --no-fund
+      - name: Costruisci il DMG ${{ matrix.versione }} (x64)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac dmg --x64 --publish never
+      - name: Controlla app, firma ad-hoc e CamillaDSP incluso
+        run: |
+          app=$(ls -d installer/*/mac/StanzaLineare.app)
+          codesign --verify --deep "$app" && echo "firma OK"
+          lipo -archs "$app/Contents/MacOS/StanzaLineare"
+          "$app/Contents/Resources/camilladsp/camilladsp" --version
+          /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist"
+          echo "lingua: $(cat "$app/Contents/Resources/lingua-predefinita.txt")"
+          mkdir -p fisso && cp installer/*/*-mac-x64.dmg fisso/StanzaLineare-Mac-Intel-${{ matrix.versione }}.dmg
+          ls -la fisso
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StanzaLineare-Mac-Intel-${{ matrix.versione }}
+          path: fisso/StanzaLineare-Mac-Intel-${{ matrix.versione }}.dmg
+          if-no-files-found: error
+      - name: Release (solo con un tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "StanzaLineare $GITHUB_REF_NAME" --notes "Mac Intel, macOS 11 o successivo. IT = italiano, UK = English (UK). Basato su RoomCurve (GPL-3.0)." || true
+          gh release upload "$GITHUB_REF_NAME" fisso/StanzaLineare-Mac-Intel-${{ matrix.versione }}.dmg --clobber

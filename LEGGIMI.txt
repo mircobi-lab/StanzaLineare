@@ -1,0 +1,126 @@
+ROOMCURVE - correzione acustica dell'audio del PC (2.0 / 2.1 / 5.1 / 7.1)
+============================================================
+
+Cosa fa
+  Tutto l'audio del PC (VLC, YouTube, Netflix, giochi...) suona su una scheda
+  audio virtuale. StanzaLineare la ascolta con tutti i canali, applica livelli,
+  ritardi, EQ, gestione dei bassi e la correzione calcolata dalla calibrazione,
+  e manda il risultato alla scheda audio vera collegata all'impianto.
+  I contenuti stereo possono restare stereo o essere convertiti in 5.1.
+
+Requisiti
+  - Windows 10 o 11 a 64 bit
+  - Una scheda audio collegata all'impianto: stereo per il 2.0, multicanale per
+    2.1 (sub sull'uscita LFE), 5.1 e 7.1. Con 2.0/2.1 i film 5.1/7.1 vengono
+    ridotti a stereo dal programma.
+  - VB-CABLE (gratuito, donationware): https://vb-audio.com/Cable/
+  - Per la calibrazione: un microfono di misura USB (es. UMIK-1) con il suo
+    file di calibrazione
+
+Installazione (una volta sola)
+  1. VB-CABLE: il setup di StanzaLineare se manca chiede se scaricarlo dal sito
+     ufficiale e apre il suo programma di installazione (premi Install
+     Driver), poi riavvia il PC. Si può fare anche dopo, dalla pagina
+     Correzione (Scarica e installa VB-CABLE), o a mano da vb-audio.com/Cable.
+  2. Pannello audio di Windows (Win+R, scrivi mmsys.cpl) > Riproduzione >
+     CABLE Input > Configura > 5.1 Surround (o 7.1) > Avanti fino alla fine.
+     Fai lo stesso con la scheda audio vera.
+  3. Rendi CABLE Input il dispositivo predefinito di Windows.
+  4. Installa "StanzaLineare Setup x.y.z.exe". Windows può mostrare "Windows ha
+     protetto il PC" perché il programma non è firmato: Ulteriori informazioni
+     > Esegui comunque.
+  5. In StanzaLineare: Correzione > Sorgente = CABLE Input, Uscita = la scheda
+     vera > Avvia la correzione.
+
+Calibrazione (pagina Calibra, 7 passi)
+  1 Impianto     5.1 o 7.1 e quali diffusori misurare
+  2 Microfoni    uno o più microfoni, ognuno con il suo file di calibrazione
+                 (per l'UMIK-1 usa il file _90deg con il microfono verso il soffitto)
+  3 Volumi       ogni canale deve arrivare al microfono tra -35 e -18 dBFS
+                 (c'è la regolazione automatica)
+  4 Disposizione poltrona, divano, letto o sala: il disegno mostra dove
+                 mettere il microfono
+  5 Misura       misura tutti i punti (circa 30 secondi a punto con 6 canali)
+  6 Curve e filtri  curva obiettivo trascinabile (curva X SMPTE ST 202 di
+                 riferimento), tende per i limiti, gestione bassi,
+                 EQ parametrica / FIR a fase minima / FIR a fase mista
+  7 Esporta      fino a 4 slot da attivare al volo, progetto salvabile
+
+Altro
+  - Incrocio di ogni cassa: pagina DSP, colonna Incrocio (o "Grande")
+  - Controllo dei bassi: il sub viene allineato su tutti i punti misurati
+  - RTA: pagina RTA, rumore rosa canale per canale, barre a 1/3 d'ottava con la
+    curva obiettivo (curva X, curva X per sale piccole, X con bassi da casa,
+    home theater, piatta); il rumore può passare dal DSP o andare diretto alla
+    scheda. In scala assoluta la curva resta ferma al livello di riferimento
+    (85 dB SPL per L C R come nei cinema, 82 per i surround, 75 per la casa)
+  - Lingua: si sceglie durante l'installazione e si cambia in Opzioni
+  - REW: Calibra > Misura > Invia a REW / Da REW aperto / Da file WAV di REW
+    (in REW attiva l'API: Preferenze > API > Start server)
+  - Calibra > Esporta > Esporta filtri: FIR in WAV, Equalizer APO, CamillaDSP,
+    PEQ per REW, biquad per miniDSP, livelli e ritardi
+
+Sincronia labiale
+  La correzione aggiunge un piccolo ritardo (vedi Correzione > Stato; con la
+  fase mista circa 21 ms in più). In VLC: Strumenti > Sincronizzazione traccia
+  > audio: stesso valore in negativo.
+
+Creare il programma dai sorgenti
+  Doppio clic su CREA-INSTALLER.bat: installa da solo Node.js e .NET 8 SDK se
+  mancano (conferma le richieste di Windows). Il setup finisce nella cartella
+  installer\<versione>.
+
+Licenza
+  StanzaLineare è software libero con licenza GPL-3.0 (vedi LICENSE.txt).
+  Componenti di terze parti: vedi THIRD-PARTY.txt.
+  Il programma è fornito "così com'è", senza garanzie: usa volumi prudenti
+  durante prove e misure.
+
+
+============================================================
+ROOMCURVE - room correction for all PC audio (2.0 / 2.1 / 5.1 / 7.1)
+============================================================
+
+What it does
+  All PC audio (VLC, YouTube, Netflix, games...) plays on a virtual sound
+  card. StanzaLineare listens to it with all channels, applies levels, delays, EQ,
+  bass management and the calibration filters, and sends the result to the
+  real sound card connected to your system.
+
+Requirements
+  - Windows 10 or 11, 64-bit
+  - A sound card connected to the system: stereo for 2.0, multichannel for
+    2.1 (sub on the LFE output), 5.1 and 7.1
+  - VB-CABLE (free, donationware): https://vb-audio.com/Cable/
+  - For calibration: a USB measurement microphone (e.g. UMIK-1) with its
+    calibration file
+
+Install (once)
+  1. VB-CABLE: if it is missing, the StanzaLineare setup offers to download it
+     from the official site and opens its installer (press Install Driver),
+     then restart the PC. You can also do it later from the Correction page
+     (Download and install VB-CABLE), or by hand from vb-audio.com/Cable.
+  2. Windows sound panel (Win+R, type mmsys.cpl) > Playback > CABLE Input >
+     Configure > 5.1 Surround (or 7.1) > Next until the end. Do the same for
+     the real sound card.
+  3. Make CABLE Input the Windows default device.
+  4. Run "StanzaLineare Setup x.y.z.exe" and choose the language. Windows may show
+     "Windows protected your PC" because the program is not signed:
+     More info > Run anyway.
+  5. In StanzaLineare: Correction > Source = CABLE Input, Output = the real card >
+     Start the correction.
+
+Calibration (Calibrate page, 7 steps)
+  System, Microphones (UMIK-1: use the _90deg file, mic pointing at the
+  ceiling), Levels (-35 to -18 dBFS at the mic), Layout (armchair, sofa, bed,
+  room), Measure, Curves and filters (X-curve SMPTE ST 202, curtains, bass
+  management, PEQ / minimum-phase FIR / mixed-phase FIR), Export (4 slots).
+
+Lip sync
+  The correction adds a small delay (see Correction > Status; about 21 ms more
+  with mixed phase). In VLC: Tools > Track Synchronization > audio: same value,
+  negative.
+
+Dolby Atmos is not supported: Atmos leaves the PC as a bitstream and is decoded
+by the AVR. StanzaLineare is free software under the GPL-3.0 licence (see LICENSE.txt),
+provided "as is", without warranty: use careful volumes during tests.

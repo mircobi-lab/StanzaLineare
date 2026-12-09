@@ -1,0 +1,125 @@
+{
+  "name": "stanzalineare",
+  "productName": "StanzaLineare",
+  "version": "3.7.9",
+  "description": "StanzaLineare (MBStudio91): correzione acustica della stanza per lo studio e l'ascolto, basata su RoomCurve di orlandinialle12 (GPL-3.0)",
+  "main": "main.js",
+  "author": {
+    "name": "MBStudio91 (Mirco Baiocco) e autori di RoomCurve",
+    "email": "mircobi-lab@users.noreply.github.com"
+  },
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "build": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux AppImage deb",
+    "build:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8",
+    "rcedit": "4.0.1"
+  },
+  "build": {
+    "appId": "it.mbstudio91.stanzalineare",
+    "productName": "StanzaLineare",
+    "afterPack": "build/afterPack.js",
+    "directories": {
+      "output": "installer/${version}",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "app/**/*",
+      "package.json",
+      "LICENSE.txt",
+      "THIRD-PARTY.txt"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "extraResources": [
+        {
+          "from": "engine/bin/publish",
+          "to": "engine",
+          "filter": [
+            "RoomCurveEngine.exe"
+          ]
+        },
+        {
+          "from": "build/vbcable.ps1",
+          "to": "vbcable.ps1"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "runAfterFinish": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "StanzaLineare",
+      "artifactName": "StanzaLineare Setup ${version}.exe",
+      "license": "LICENSE.txt",
+      "include": "build/installer.nsh",
+      "displayLanguageSelector": true,
+      "installerLanguages": [
+        "it_IT",
+        "en_US"
+      ],
+      "language": "1040"
+    },
+    "extraResources": [
+      {
+        "from": "LEGGIMI.txt",
+        "to": "LEGGIMI.txt"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Audio",
+      "synopsis": "Room correction for the PC audio",
+      "artifactName": "StanzaLineare-${version}-${arch}.${ext}",
+      "maintainer": "MBStudio91"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.music",
+      "identity": null,
+      "hardenedRuntime": false,
+      "artifactName": "StanzaLineare-${version}-mac-${arch}.${ext}",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "StanzaLineare usa il microfono di misura per calibrare le casse."
+      },
+      "minimumSystemVersion": "11.0",
+      "extraResources": [
+        {
+          "from": "camilladsp-mac",
+          "to": "camilladsp",
+          "filter": [
+            "camilladsp",
+            "LICENSE*"
+          ]
+        },
+        {
+          "from": "lingua-predefinita.txt",
+          "to": "lingua-predefinita.txt"
+        }
+      ]
+    },
+    "copyright": "StanzaLineare © MBStudio91 · RoomCurve © RoomCurve contributors · GPL-3.0-or-later"
+  },
+  "homepage": "https://github.com/mircobi-lab/stanzalineare"
+}

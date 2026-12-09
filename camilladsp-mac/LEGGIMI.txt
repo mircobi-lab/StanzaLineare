@@ -1,0 +1,1 @@
+Qui la build su GitHub mette camilladsp per Mac Intel (v4.1.3, GPL-3.0 o MPL-2.0).
